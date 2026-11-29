@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07100e" />
+  <title>Open Road — Horizon Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <section class="topbar" id="topbar">
+      <a class="brand" href="#" aria-label="Open Road home"><span class="brand-mark">O</span><span>OPEN<span class="brand-light">ROAD</span></span></a>
+      <div class="topbar-right"><span class="live-dot"></span><span>HORIZON FESTIVAL</span><span class="top-divider"></span><span id="clock">14:32</span></div>
+    </section>
+
+    <section class="menu-screen" id="menuScreen">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE WORLD IS YOURS</p>
+        <h1>CHASE<br><span>THE</span> HORIZON<span class="period">.</span></h1>
+        <p class="hero-sub">No map. No limits. Just you, the open road,<br class="desktop-break"> and whatever waits beyond the next ridge.</p>
+        <div class="hero-actions"><button class="play-button" id="playButton"><span>DRIVE NOW</span><span class="play-icon">↗</span></button><button class="garage-button" id="garageButton"><span class="garage-icon">◈</span> EXPLORE GARAGE <span class="garage-count">100</span></button></div>
+        <div class="world-stats"><div><strong>4</strong><span>BIOMES</span></div><i></i><div><strong>∞</strong><span>OPEN ROAD</span></div><i></i><div><strong>100</strong><span>MACHINES</span></div></div>
+      </div>
+      <div class="menu-bottom"><span>↓ &nbsp; YOUR NEXT ADVENTURE STARTS HERE</span><span>BUILT FOR THE LONG WAY ROUND</span></div>
+      <div class="biome-tag"><span class="biome-icon">✳</span><div><b id="menuBiome">ALPINE FRONTIER</b><small>DISCOVER THE UNDISCOVERED</small></div></div>
+    </section>
+
+    <section class="garage-screen hidden" id="garageScreen">
+      <div class="panel-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</p><h2>THE GARAGE<span class="period">.</span></h2></div><button class="close-button" id="garageClose" aria-label="Close garage">×</button></div>
+      <div class="garage-feature"><div class="car-swatch" id="carSwatch"></div><div class="car-info"><span class="eyebrow">CURRENT RIDE &nbsp;·&nbsp; <span id="carCount">01 / 100</span></span><h3 id="carName">Apex RS</h3><p id="carType">SPORT COUPE &nbsp; / &nbsp; AWD</p><div class="stat-row"><span>POWER</span><div class="stat-track"><i id="powerBar"></i></div><b id="powerStat">86</b></div><div class="stat-row"><span>GRIP</span><div class="stat-track"><i id="gripBar"></i></div><b id="gripStat">78</b></div></div></div>
+      <div class="garage-controls"><button id="prevCar">←</button><span>CHOOSE YOUR MACHINE</span><button id="nextCar">→</button></div>
+      <button class="play-button garage-drive" id="garageDrive"><span>TAKE IT OUT</span><span class="play-icon">↗</span></button>
+      <p class="garage-note">100 UNIQUE BUILDS · ONE ENDLESS PLAYGROUND</p>
+    </section>
+
+    <section class="settings-screen hidden" id="settingsScreen">
+      <div class="panel-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> MAKE IT YOURS</p><h2>SETTINGS<span class="period">.</span></h2></div><button class="close-button" id="settingsClose" aria-label="Close settings">×</button></div>
+      <label class="setting-row"><span><b>WORLD WEATHER</b><small>Let the climate choose, or set your own</small></span><select id="weatherSelect"><option value="auto">Dynamic · biome aware</option><option value="clear">Clear skies</option><option value="rain">Rain shower</option><option value="snow">Snowfall</option><option value="fog">Low fog</option></select></label>
+      <label class="setting-row"><span><b>STARTING BIOME</b><small>Choose where your journey begins</small></span><select id="biomeSelect"><option value="auto">Surprise me</option><option value="forest">Evergreen forest</option><option value="desert">Redstone desert</option><option value="snow">Alpine frontier</option><option value="coast">Sunbreak coast</option></select></label>
+      <label class="setting-row"><span><b>DRIVING ASSIST</b><small>Gentler steering at high speed</small></span><button class="toggle on" id="assistToggle" aria-pressed="true"><i></i></button></label>
+      <button class="play-button settings-done" id="settingsDone"><span>BACK TO THE ROAD</span><span class="play-icon">↗</span></button>
+    </section>
+
+    <button class="settings-button" id="settingsButton" aria-label="Settings"><span>⚙</span><b>SETTINGS</b></button>
+
+    <section class="hud hidden" id="hud">
+      <div class="hud-top-left"><div class="location-chip"><span class="location-pin">⌖</span><div><b id="locationName">ALPINE FRONTIER</b><small id="weatherLabel">CLEAR · 18°C</small></div></div></div>
+      <div class="hud-top-right"><div class="road-chip"><span class="live-dot"></span> FREE ROAM <i></i><button id="pauseButton">Ⅱ</button></div></div>
+      <div class="hud-bottom-left"><div class="speed-wrap"><div class="speed-number" id="speed">000</div><div class="speed-unit">KM/H</div></div><div class="gear-wrap"><b id="gear">1</b><span>GEAR</span></div><div class="hud-divider"></div><div class="drivetrain"><span>AWD</span><small>ALL WHEEL DRIVE</small></div></div>
+      <div class="hud-bottom-right"><div class="map-card"><canvas id="minimap" width="168" height="168"></canvas><span class="map-label">WORLD MAP</span><span class="map-car">▲</span></div></div>
+      <div class="toast" id="toast"><span>✦</span><b>NEW TERRITORY</b><small id="toastText">ALPINE FRONTIER</small></div>
+      <div class="controls-hint" id="controlsHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><kbd>SPACE</kbd><span>BRAKE</span></div>
+      <div class="mobile-controls" id="mobileControls"><div class="steer-pad"><button data-key="ArrowLeft" aria-label="Steer left">‹</button><button data-key="ArrowRight" aria-label="Steer right">›</button></div><div class="pedal-pad"><button data-key="Space" class="brake">BRAKE</button><button data-key="ArrowUp" class="accelerate">DRIVE</button></div></div>
+    </section>
+
+    <div class="pause-screen hidden" id="pauseScreen"><div class="pause-card"><p class="eyebrow"><span class="eyebrow-line"></span> TAKE A BREATHER</p><h2>THE ROAD<br>CAN WAIT<span class="period">.</span></h2><button class="play-button" id="resumeButton"><span>BACK TO DRIVING</span><span class="play-icon">↗</span></button><button class="text-button" id="menuButton">RETURN TO MAIN MENU</button></div></div>
+    <div class="loading" id="loading"><div class="loader-ring"></div><span>BUILDING YOUR WORLD</span></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
